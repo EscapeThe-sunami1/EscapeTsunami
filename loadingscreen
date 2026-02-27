@@ -1,0 +1,82 @@
+local player = game.Players.LocalPlayer
+local TweenService = game:GetService("TweenService")
+
+-- GUI
+local screenGui = Instance.new("ScreenGui")
+screenGui.Parent = player:WaitForChild("PlayerGui")
+screenGui.IgnoreGuiInset = true
+screenGui.ResetOnSpawn = false
+screenGui.DisplayOrder = 999
+
+-- BACKGROUND
+local frame = Instance.new("Frame")
+frame.Parent = screenGui
+frame.Size = UDim2.new(1,0,1,0)
+frame.BackgroundColor3 = Color3.fromRGB(5,10,40)
+
+-- TITLE
+local title = Instance.new("TextLabel")
+title.Parent = frame
+title.Size = UDim2.new(1,0,0.2,0)
+title.Position = UDim2.new(0,0,0.15,0)
+title.BackgroundTransparency = 1
+title.Text = "MYANISCRIPTER OFFICIAL"
+title.TextScaled = true
+title.Font = Enum.Font.GothamBlack
+title.TextStrokeTransparency = 0
+title.TextStrokeColor3 = Color3.fromRGB(0,0,0)
+
+-- LOADING TEXT
+local loadingText = Instance.new("TextLabel")
+loadingText.Parent = frame
+loadingText.Size = UDim2.new(1,0,0.1,0)
+loadingText.Position = UDim2.new(0,0,0.4,0)
+loadingText.BackgroundTransparency = 1
+loadingText.TextColor3 = Color3.new(1,1,1)
+loadingText.TextScaled = true
+loadingText.Font = Enum.Font.GothamBold
+loadingText.Text = "Loading... 0%"
+
+-- BAR BACK
+local barBack = Instance.new("Frame")
+barBack.Parent = frame
+barBack.Size = UDim2.new(0.6,0,0.04,0)
+barBack.Position = UDim2.new(0.2,0,0.5,0)
+barBack.BackgroundColor3 = Color3.fromRGB(50,50,50)
+barBack.BorderSizePixel = 0
+
+-- BAR FILL
+local barFill = Instance.new("Frame")
+barFill.Parent = barBack
+barFill.Size = UDim2.new(0,0,1,0)
+barFill.BackgroundColor3 = Color3.fromRGB(0,170,255)
+barFill.BorderSizePixel = 0
+
+-- 🔥 ULTRA SLOW COUNT (1.5 sec bawat 1%)
+for i = 1,100 do
+	
+	loadingText.Text = "Loading... "..i.."%"
+	
+	local tween = TweenService:Create(
+		barFill,
+		TweenInfo.new(1.5, Enum.EasingStyle.Linear),
+		{Size = UDim2.new(i/100,0,1,0)}
+	)
+	
+	tween:Play()
+	tween.Completed:Wait()
+end
+
+-- 🔥 STOCK SA PLEASE WAIT
+loadingText.Text = "⏳ PLEASE WAIT..."
+loadingText.TextColor3 = Color3.fromRGB(255,170,0)
+
+task.wait(30) -- 30 seconds na naka stock (pwede 120 kung gusto mo 2 minutes)
+
+-- FADE OUT
+for i = 0,1,0.05 do
+	frame.BackgroundTransparency = i
+	task.wait(0.05)
+end
+
+screenGui:Destroy()
